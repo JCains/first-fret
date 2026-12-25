@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>First Fret Mandolin</title>
-<meta name="claude:search" content="First Fret Mandolin, a beginner mandolin app for a phone. Three ten-minute lessons run one step at a time: warm-ups, G, C, D, Em and Am chord diagrams you can hear, strumming patterns, and one-minute change drills with a metronome that adjusts to you. Also has play-along songs, a tuning helper, a tap speed test and a practice week. Warm wood colours, like a pocket mandolin teacher.">
+<meta name="claude:search" content="First Fret Mandolin, a beginner mandolin app for a phone. Six short lessons build up step by step: warm-ups, G, C, D, Em and Am chords you can hear, strumming, single-note picking, the G major scale, the Amazing Grace melody and the bluegrass chop, with one-minute drills and a metronome that adjusts to you. Also has play-along songs, a tuner, a speed test and a practice week. Warm wood colours, like a pocket mandolin teacher.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -100,7 +100,7 @@ const CH={
  Am:{n:'A minor',p:[2,2,3,0],f:[1,2,3,0],s:'Strum all four pairs.',t:'This is your C shape with one finger added: put your index on fret 2 of the G pair.'}
 };
 /* strum patterns: one character per eighth note */
-const P4=[['One strum','D-------'],['All downs','D-D-D-D-'],['Down-up','DUDUDUDU'],['Down, down-up','D-DUD-DU']];
+const P4=[['One strum','D-------'],['All downs','D-D-D-D-'],['Down-up','DUDUDUDU'],['Down, down-up','D-DUD-DU'],['Chop on 2 and 4','--C---C-']];
 const P3=[['One strum','D-----'],['All downs','D-D-D-'],['Down, down-up','D-DUDU']];
 const PSAY=['','Down, down, down, down','Down up, down up, down up, down up','Down, down up, down, down up'];
 const PTIP=['','One down strum on each beat. Count 1, 2, 3, 4 out loud and let your hand float back up between strums without touching the strings.','Down on the numbers, up on the "and". Make the downs a little louder than the ups so the beat stands out.','Your hand still swings up after beats 1 and 3. It just misses the strings.'];
@@ -155,7 +155,32 @@ const LES=[
   {k:'warm',n:'Warm up',w:[W.hand(30),W.press(40),W.slide(50)]},
   {k:'chord',n:'Learn Em',c:'Em'},{k:'chord',n:'Learn Am',c:'Am'},{k:'link',n:'How they connect'},
   {k:'drill',id:'ea',pat:1,per:2},{k:'drill',id:'ac',pat:1,per:2},{k:'drill',id:'ge',pat:1,per:2},{k:'drill',id:'four',pat:1,per:1},{k:'song',id:'hollow',pat:1}],
-  end:'You now have five chords, and that covers a whole lot of songs.'}
+  end:'You now have five chords, and that covers a whole lot of songs.'},
+ {n:'Single notes',d:'Pick one pair at a time, then your first scale',steps:[
+  {k:'warm',n:'Warm up',w:[W.hand(30),W.walk(40,0),W.walk(40,1)]},
+  {k:'notes',id:'open',n:'Open strings',d:'Four notes on each pair, low to high.',x:2,t:'Pick down on every note, through both strings of the pair. Let each note ring until the next one.',
+   bars:[[[0,0,1],[0,0,1],[0,0,1],[0,0,1]],[[1,0,1],[1,0,1],[1,0,1],[1,0,1]],[[2,0,1],[2,0,1],[2,0,1],[2,0,1]],[[3,0,1],[3,0,1],[3,0,1],[3,0,1]]]},
+  {k:'notes',id:'du',n:'Down-up picking',d:'Two notes to every beat on each open pair.',x:2,bpm:50,t:'Down on the beat, up on the "and". Keep the pick moving like a pendulum, small and even, and stay close to the strings.',
+   bars:[0,1,2,3].map(q=>Array(8).fill([q,0,.5]))},
+  {k:'notes',id:'scup',n:'G scale, going up',d:'G A B C on the G pair, then D E F# G on the D pair.',x:3,t:'One finger per fret from fret 2: index on 2, ring on 4, pinky on 5. Say each note name as you play it.',
+   bars:[[[0,0,1],[0,2,1],[0,4,1],[0,5,1]],[[1,0,1],[1,2,1],[1,4,1],[1,5,1]]]},
+  {k:'notes',id:'scud',n:'G scale, up and down',d:'Up to G and back down again.',x:2,t:'Coming down, lift one finger at a time and leave the lower ones where they are. That keeps the notes joined up.',
+   bars:[[[0,0,1],[0,2,1],[0,4,1],[0,5,1]],[[1,0,1],[1,2,1],[1,4,1],[1,5,1]],[[1,4,1],[1,2,1],[1,0,1],[0,5,1]],[[0,4,1],[0,2,1],[0,0,2]]]}],
+  end:'Play the scale every day for a week. When it is clean, the next lesson turns those notes into a tune.'},
+ {n:'Your first melody',d:'The high scale and Amazing Grace',steps:[
+  {k:'warm',n:'Warm up',w:[W.hand(30),W.walk(40,2),W.walk(40,3)]},
+  {k:'notes',id:'hisc',n:'The high G scale',d:'G on the D pair, up the A and E pairs to high G, and back.',x:2,t:'Same fingers as before: index on 2, middle on 3, pinky on 5.',
+   bars:[[[1,5,1],[2,0,1],[2,2,1],[2,3,1]],[[2,5,1],[3,0,1],[3,2,1],[3,3,1]],[[3,2,1],[3,0,1],[2,5,1],[2,3,1]],[[2,2,1],[2,0,1],[1,5,2]]]},
+  {k:'notes',id:'grace',n:'Amazing Grace melody',d:'Three beats to a bar. The tune starts on the last beat of bar 1.',beats:3,x:1,t:'Sing it in your head as you play. If you know the words, the long notes fall on GRACE, SWEET, SOUND and ME.',
+   bars:[[[-1,0,2],[1,0,1]],[[1,5,2],[2,2,.5],[1,5,.5]],[[2,2,2],[2,0,1]],[[1,5,2],[1,2,1]],[[1,0,2],[1,0,1]],[[1,5,2],[2,2,.5],[1,5,.5]],[[2,2,2],[2,0,1]],[[2,5,3]],
+         [[2,5,2],[2,2,1]],[[2,5,2],[2,2,.5],[1,5,.5]],[[2,2,2],[2,0,1]],[[1,5,2],[1,2,1]],[[1,0,2],[1,0,1]],[[1,5,2],[2,2,.5],[1,5,.5]],[[2,2,2],[2,0,1]],[[1,5,3]]]},
+  {k:'song',id:'grace',pat:1}],
+  end:'You can now play a tune and strum along to it. Swap between the two with a friend and you have a duet.'},
+ {n:'The chop',d:'The bluegrass backbeat',steps:[
+  {k:'warm',n:'Warm up',w:[W.hand(30),W.mute(45),W.check(45)]},
+  {k:'chop',n:'How to chop'},
+  {k:'drill',id:'g',n:'Chop on G',pat:4,per:1},{k:'drill',id:'gc',n:'Chop G ↔ C',pat:4,per:2},{k:'drill',id:'dg',n:'Chop D ↔ G',pat:4,per:2},{k:'song',id:'cabbage',pat:4}],
+  end:'Chop along to any bluegrass record and you are playing in the band.'}
 ];
 const sName=s=>s.n||(s.k==='drill'?(s.id==='g'?'Strum on G':'Change '+dName(s.id)):'Play '+SONG[s.id].n);
 
@@ -240,11 +265,11 @@ function ks(f){
 }
 function pluck(i,fret,at,vol){
  if(live[i])live[i].gain.setTargetAtTime(0,at,.012);
- const s=ac.createBufferSource(),g=ac.createGain();s.buffer=ks(OPEN[i]*2**(fret/12));g.gain.setValueAtTime(vol,at);s.connect(g).connect(ac.destination);s.start(at);live[i]=g;
+ const s=ac.createBufferSource(),g=ac.createGain();s.buffer=ks(OPEN[i]*2**(fret/12));g.gain.setValueAtTime(vol,at);s.connect(g).connect(ac.destination);s.start(at);live[i]=g;return g;
 }
-function strum(name,t,up,soft){
+function strum(name,t,up,soft,chop){
  const p=CH[name].p;let ix=IDX.filter(i=>p[i]>=0);if(up)ix=ix.slice(-4).reverse();
- ix.forEach((i,k)=>pluck(i,p[i],t+k*(up?.022:.03),(up?.12:.19)*(soft?.7:1)));
+ ix.forEach((i,k)=>{const at=t+k*(up?.022:.03),g=pluck(i,p[i],at,(up?.12:.19)*(soft?.7:1)*(chop?1.3:1));if(chop)g.gain.setTargetAtTime(0,at+.06,.015)});
 }
 function note(m,t,dur){
  if(mlive)mlive.gain.setTargetAtTime(0,t,.02);
@@ -265,9 +290,9 @@ function play(o){
    const e=r.e,t=r.nt,E=r.n*2,step=30/r.bpm,wait=Math.max(0,(t-ac.currentTime)*1000);
    if(e>=r.total){setTimeout(()=>{if(run===r){halt(true);r.end()}},wait);r.e=Infinity;return}
    if(e%2===0)ping(t,e%E?950:1600,e%E?.22:.45,.06);
-   if(e>=E&&r.pat){const k=e-E,bar=Math.floor(k/E),pos=k%E,x=r.pat[pos];
-    if(r.strum()&&x!=='-')strum(r.chord(bar),t,x==='U',r.mel());
-    if(r.mel()){let b=0;for(const[m,d]of MEL[bar%8]){if(b*2===pos)note(m,t,d*2*step);b+=d}}}
+   if(e>=E&&(r.pat||r.melody)){const k=e-E,bar=Math.floor(k/E),pos=k%E,x=r.pat?r.pat[pos]:'-',M=r.melody||MEL;
+    if(r.pat&&r.strum()&&x!=='-')strum(r.chord(bar),t,x==='U',r.mel(),x==='C');
+    if(r.mel()){let b=0;for(const[m,d]of M[bar%M.length]){if(m!=null&&b*2===pos)note(m,t,d*2*step);b+=d}}}
    setTimeout(()=>{if(run===r)r.show(e)},wait);
    r.e++;r.nt+=step;
   }
@@ -315,13 +340,13 @@ function flow(L,j,li){
  bar(li==null?L.n:`${li+1}. ${L.n}`,n,j,did);
  if(j>=n){finish(L,li);return}
  if(li!=null){st.pos=[li,j];save()}
- const s=L.steps[j],info=['chord','pick','pats','link'].includes(s.k);
+ const s=L.steps[j],info=['chord','pick','pats','link','chop'].includes(s.k);
  bot.innerHTML=`<div>${j?'<button class="back" id="bk">Back</button>':''}<button class="next" id="nx"></button></div>`;
  if(j)$('bk').onclick=()=>to(j-1);
  $('nx').onclick=()=>{if(info){mark(key(j));save()}to(j+1)};
  const draw=ok=>{$('nx').textContent=ok?(j===n-1?'Finish':'Next: '+sName(L.steps[j+1])):'Skip for now';$('nx').className='next'+(ok?' go':'')};
  draw(info);ready=()=>{mark(key(j));save();draw(true)};
- ({warm,chord:lchord,pick,pats,link,drill,song})[s.k](s);
+ ({warm,chord:lchord,pick,pats,link,drill,song,notes,chop:chopInfo})[s.k](s);
 }
 function finish(L,li){
  const nxt=li!=null&&LES[li+1];if(li!=null&&nxt&&lesDone(li)===L.steps.length)st.pos=[li+1,0];else if(li!=null)st.pos=[li,0];save();
@@ -425,7 +450,7 @@ function link(){
 }
 
 /* drills and songs share this screen */
-function drill(s){const D=DR[s.id];player({key:s.id,title:s.id==='g'?'Strum on G':'Change '+dName(s.id),tip:D.t,seq:D.c,n:4,pats:P4,pat:s.pat,per:s.per,mins:1,rate:1})}
+function drill(s){const D=DR[s.id];player({key:s.id,title:s.n||(s.id==='g'?'Strum on G':'Change '+dName(s.id)),tip:D.t,seq:D.c,n:4,pats:P4,pat:s.pat,per:s.per,mins:1,rate:1})}
 function song(s){const S=SONG[s.id];player({key:'s:'+s.id,title:S.n,tip:S.t,seq:S.c.split(' '),n:S.beats||4,pats:S.beats===3?P3:P4,pat:s.pat,per:1,times:S.x,chart:1,w:S.w,wb:S.wb,mel:S.mel,rate:1})}
 function player(o){
  let pat=Math.min(o.pat,o.pats.length-1),per=o.per,E=o.n*2;
@@ -463,6 +488,55 @@ function player(o){
  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pat=+b.dataset.p;reset()});app.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{per=+b.dataset.b;reset()});
  $('os').onchange=e=>{st.strum=e.target.checked;if(!st.strum)hush();save()};if(o.mel)$('om').onchange=e=>{st.mel=e.target.checked;save()};
  idle();
+}
+
+/* ---------- single notes ---------- */
+const NM=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],BASE=[55,62,69,76];
+const nName=(q,f)=>q<0?'–':NM[(BASE[q]+f)%12];
+function noteSvg(q,f){
+ const Yn=k=>50+(k-.5)*40;let g=`<svg viewBox="0 0 220 290" role="img" aria-label="${q<0?'Rest':nName(q,f)+' on the '+SNAME[q]+' pair, fret '+f}"><rect x="27" y="44" width="166" height="9" rx="2" style="fill:var(--ink)"/>`;
+ for(let k=1;k<=5;k++)g+=`<line x1="30" x2="190" y1="${50+k*40}" y2="${50+k*40}" stroke-width="2.5" style="stroke:var(--mut)"/><text x="206" y="${Yn(k)+6}" text-anchor="middle" font-size="15" ${F} style="fill:var(--mut)">${k}</text>`;
+ for(let i=0;i<NS;i++){const h=i===q;g+=`<line x1="${X(i)}" x2="${X(i)}" y1="50" y2="250" stroke-width="${h?6:SW[i]}" style="stroke:var(--${h?'acc':'ink'})"/><text x="${X(i)}" y="278" text-anchor="middle" font-size="17" ${F} font-weight="700" style="fill:var(--${h?'acc':'mut'})">${L6[i]}</text>`}
+ if(q>=0)g+=f?finger(X(q),Yn(f),f-1):`<circle cx="${X(q)}" cy="29" r="9" fill="none" stroke-width="3.5" style="stroke:var(--acc)"/>`;
+ return g+'</svg>';
+}
+function notes(s){
+ const n=s.beats||4,E=n*2,key='n:'+s.id,times=s.x||2;
+ const ev=s.bars.map(b=>{let p=0;return b.map(([q,f,d])=>{const o={q,f,d,p};p+=d*2;return o})});
+ const melody=ev.map(b=>b.map(o=>[o.q<0?null:BASE[o.q]+o.f,o.d]));
+ const bars=s.bars.length*times,bpm=()=>+st.bpm[key]||s.bpm||60,len=()=>bars*n*60/bpm(),wide=Math.max(...ev.map(b=>b.length));
+ const lbl=o=>o.q<0?'Rest':o.f?`${SNAME[o.q]} pair, fret ${o.f}, ${FN[o.f-1].toLowerCase()} finger`:`${SNAME[o.q]} pair, open`;
+ app.innerHTML=`<div class="in"><h1>${s.n}</h1><p>${s.d}</p><div class="stage"><div class="s1"><div><div class="lab" id="ls"></div><div class="now" id="ln"></div><div class="lab" id="lx"></div></div><div class="mini" id="lm"></div></div><div class="chart" id="lc" style="grid-template-columns:repeat(${wide},minmax(0,1fr))"></div></div>
+ <div class="rate" id="rt" hidden><p><b id="rr"></b><br>How did it go?</p><div class="row"><button data-r="few">Kept stopping</button><button data-r="most">A few stumbles</button><button data-r="all">Clean</button></div></div>
+ <p class="tip" id="ra" role="status" hidden></p>
+ <button class="go wide" id="pg"></button>
+ <div class="tempo"><span>Speed <span class="note">beats a minute</span></span><div><button id="ts" aria-label="Slower">−</button><output id="tb"></output><button id="tf" aria-label="Faster">+</button></div></div>
+ <p class="tip">${s.t}</p><label><input type="checkbox" id="om"${st.mel?' checked':''}> Play the notes with me</label></div>`;
+ let last=null;
+ const at=(b,pos,hi)=>{const B=ev[b%ev.length];let c=B[0];for(const o of B)if(o.p<=pos)c=o;
+  if(c!==last){last=c;$('ln').textContent=nName(c.q,c.f);$('lx').textContent=lbl(c);$('lm').innerHTML=noteSvg(c.q,c.f)}
+  $('lc').innerHTML=B.map(o=>`<div class="cell${hi&&o===c?' on':''}">${nName(o.q,o.f)}</div>`).join('')};
+ const lock=v=>app.querySelectorAll('#ts,#tf').forEach(b=>b.disabled=v);
+ const idle=()=>{last=null;at(0,0,false);$('ls').textContent='Ready when you are';$('pg').textContent=`Start, ${fmt(len())}`;$('tb').textContent=bpm();lock(false)};
+ const reset=()=>{$('rt').hidden=true;$('ra').hidden=true;idle()};
+ const show=e=>{const pos=e%E,b=Math.floor(e/E)-1;if(b<0){$('ls').textContent='Count in: '+((pos>>1)+1);return}at(b,pos,true);if(!pos)$('ls').textContent=fmt((run.total-e)*30/run.bpm)+' left'};
+ $('pg').onclick=()=>{if(run){halt();idle();return}
+  try{audio()}catch(e){$('ls').textContent='Sound isn\'t available in this browser';return}
+  reset();lock(true);$('pg').textContent='Stop';app.scrollTop=0;
+  play({bpm:bpm(),n,bars,pat:'',melody,chord:()=>'G',strum:()=>false,mel:()=>st.mel,show,end:()=>{chime();idle();$('ls').textContent='Time';$('rr').textContent=`${bars} bars at ${bpm()} beats a minute`;$('rt').hidden=false;$('pg').textContent='Go again';$('pg').className='wide';played();ready();save()}})};
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=b.dataset.r,c=bpm();let m;st.rate[key]=r;
+  if(r==='all'){st.bpm[key]=Math.min(160,c+4);m=`Nice. I bumped the speed up to ${st.bpm[key]} for next time.`}
+  else if(r==='most')m=`Stay at ${c} for another round. Look ahead to the next note while you play this one.`;
+  else{st.bpm[key]=Math.max(40,c-8);m=`I slowed it to ${st.bpm[key]}. Slow and even beats fast and patchy.`}
+  save();$('rt').hidden=true;$('ra').hidden=false;$('ra').textContent=m;$('tb').textContent=bpm()});
+ const sp=d=>{st.bpm[key]=Math.min(160,Math.max(40,bpm()+d));save();reset()};$('ts').onclick=()=>sp(-4);$('tf').onclick=()=>sp(4);
+ $('om').onchange=e=>{st.mel=e.target.checked;save()};
+ idle();
+}
+function chopInfo(){
+ app.innerHTML=`<div class="in"><h1>How to chop</h1><p>In a bluegrass band the mandolin is the snare drum. It plays a short, muted chord on beats 2 and 4, and leaves 1 and 3 to the bass.</p><ol><li>Make a G chord and strum down on beat 2.</li><li>Straight after the strum, ease off with your fretting fingers. Keep them touching the strings, just stop pressing. The chord cuts off with a "chk".</li><li>Count "1, chop, 3, chop" out loud. On 1 and 3 your hand still swings, it just misses the strings.</li></ol><div class="stage"><div class="lab">Silent on 1 and 3, chop on 2 and 4</div><div class="slots" id="cl"></div></div><button class="go wide" id="cp">Hear it on G</button><p class="tip">Bluegrass players chop with closed chord shapes that have no open strings, so the sound cuts off cleanly. For now, use your open chords and rest the side of your picking hand lightly on the strings to help mute them.</p></div>`;
+ const P='--C---C-',d=on=>{$('cl').innerHTML=slots(P,on)},stop=()=>{halt();d(-1);if($('cp'))$('cp').textContent='Hear it on G'};d(-1);
+ $('cp').onclick=()=>{if(run){stop();return}audio();$('cp').textContent='Stop';play({bpm:84,n:4,bars:4,pat:P,chord:()=>'G',strum:()=>true,mel:()=>false,show:e=>d(e<8?-1:e%8),end:stop})};
 }
 
 /* ---------- tools ---------- */

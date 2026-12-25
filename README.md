@@ -4,7 +4,7 @@ Beginner lessons you can do in ten minutes, one step at a time, on your phone. E
 
 - [`guitar/`](guitar/) teaches G, C, D, Em and Am, with strumming patterns
 - [`banjo/`](banjo/) is for five-string banjo in open G tuning: G, C, D7, Em and Am
-- [`mandolin/`](mandolin/) teaches G, C, D, Em and Am
+- [`mandolin/`](mandolin/) teaches G, C, D, Em and Am, then single-note picking, the G scale, the Amazing Grace melody and the bluegrass chop
 
 Every version comes with warm-ups, chord diagrams you can listen to, one-minute chord-change drills with a metronome that adjusts its speed to you, and play-along songs. There's also a tuner, a speed test and a practice tracker.
 
