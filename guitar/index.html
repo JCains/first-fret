@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>First Fret</title>
-<meta name="claude:search" content="First Fret, a beginner guitar app for a phone that goes on to bluegrass lead guitar. Short lessons run one step at a time: warm-ups, G, C, D, Em and Am chords you can hear, strumming and change drills, then flatpicking, boom-chuck rhythm, the G run, scales in G, C and D, melodies, hammer-ons and slides, licks, breaks, a fiddle tune, crosspicking and playing up the neck, shown as tab with a band to play along with. Also has play-along songs, a tuner, a speed test and a practice week. Warm wood colours, like a pocket flatpicking teacher.">
+<meta name="claude:search" content="First Fret, a beginner guitar app for a phone that goes on to bluegrass lead guitar. Short lessons run one step at a time: warm-ups, G, C, D, Em and Am chords you can hear, strumming and change drills, then flatpicking, boom-chuck rhythm and bass runs, the G run and its variations, scales in G, C, D and E minor, melodies, hammer-ons and slides, licks, breaks, two fiddle tunes, crosspicking, waltzes, speed building, playing up the neck and jam tracks, shown as tab with a band to play along with. Also has play-along songs, a tuner, a speed test and a practice week. Warm wood colours, like a pocket flatpicking teacher.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -102,6 +102,7 @@ const CH={
  C:{n:'C major',p:[-1,3,2,0,1,0],f:[0,3,2,0,1,0],s:'Strum five strings, from the A string down. Skip the thickest one.',t:'Keep the index finger curled up on its tip so the thin high E string still rings open underneath it.'},
  D:{n:'D major',p:[-1,-1,0,2,3,2],f:[0,0,0,1,3,2],s:'Strum four strings, starting at the open D string.',t:'The three fingers make a small triangle. Picture the triangle, then set all three down together.'},
  Em:{n:'E minor',p:[0,2,2,0,0,0],f:[0,2,3,0,0,0],s:'Strum all six strings.',t:'The friendliest chord on the guitar: two fingers, and every string rings. Keep both fingers on their tips so the open G string isn\'t muted.'},
+ A:{n:'A major',p:[-1,0,2,2,2,0],f:[0,0,1,2,3,0],s:'Strum five strings, from the open A string down. Skip the thickest one.',t:'Three fingers squeezed side by side on fret 2. Tilt them a little so the thin high E string still rings open.'},
  Am:{n:'A minor',p:[-1,0,2,2,1,0],f:[0,0,2,3,1,0],s:'Strum five strings, from the open A string down. Skip the thickest one.',t:'Looks a lot like C, and it is: only the ring finger sits somewhere else. Curl the index finger so the thin high E string still rings.'}
 };
 /* strum patterns: one character per eighth note */
@@ -168,6 +169,8 @@ const WL=[W.hand(20),W.walk(40,0),W.walk(40,5)];
 const GRUN='E3:1 A0 A1 A2h D0 D2 G0';
 const SYC_A='D0 D2 D4 G0 B0 G0 D4 G0|B0 G2 G0 D4 D2 D0 D2 D4|G0 B1 B3 B1 G0 D2 A3 D2|D0 A2 E3 A2 D0 D2 D4 G0|D0 D2 D4 G0 B0 G0 D4 G0|B0 G2 G0 D4 D2 D0 D2 D4|G2 D4 D0 D4 G2 B0 G2 D4|'+GRUN;
 const SYC_B='B0 B3 e0 e3 e0 B3 B0 B3|e0 B1 G0 B1 e0 B3 B1 G0|B0 B3 e0 e3 e0 B3 B0 G2|G2 D4 G2 B0 B3:2|B0 B3 e0 e3 e0 B3 B0 B3|e0 B1 G0 B1 e0 B3 B1 G0|G2 B0 G2 D4 D0 D4 G2 D4|'+GRUN;
+const LH_A='D0 D2 D4 G0 G2 D4 D0 D4|G2 G4 B2 B3 G2 D4 D0 D2|G0 B0 B3 B0 G0 D4 D2 D0|A0 A2 A4 D0 D2 A4 A2 A0|D0 D2 D4 G0 G2 D4 D0 D4|G2 G4 B2 B3 G2 D4 D0 D2|G2 B2 G2 D2 A4 D2 A2 A4|D0:1 A0:1 D0:2';
+const LH_B='B3 e2 e0 B3 G2 B3 e0 e2|e3 e2 e0 B3 B0 B3 G0 B0|B3 e2 e0 B3 G2 B3 e0 e2|e0 B2 G2 B2 e0:2|B3 e2 e0 B3 G2 B3 e0 e2|e3 e2 e0 B3 B0 B3 G0 B0|e0 B2 G2 D2 A4 A2 A0 A4|D0:1 A0:1 D0:2';
 const LEAD=LES.length;
 LES.push(
  {n:'Flatpicking basics',d:'Down on the beat, up on the "and"',steps:[
@@ -251,7 +254,61 @@ LES.push(
   {k:'notes',id:'cup',n:'Closed G scale, up',d:'Two octaves from fret 2 to fret 5, no open strings.',x:3,pos:2,bars:'E3 E5 A2 A3 A5 D2 D4 D5|G2 G4 G5 B3 B5 e2 e3:1',t:'Index finger covers fret 2, middle 3, ring 4, pinky 5. With no open strings, this shape moves anywhere: slide it up two frets and it\'s an A scale.'},
   {k:'notes',id:'cdn',n:'Closed G scale, down',d:'From the high G back to the low G.',x:3,pos:2,bars:'e3 e2 B5 B3 G5 G4 G2 D5|D4 D2 A5 A3 A2 E5 E3:1',t:'Keep your hand still and let the fingers do the reaching.'},
   {k:'notes',id:'cfour',n:'Groups of four, closed',d:'The groups-of-four pattern in the closed shape.',x:2,pos:2,bars:'E3 E5 A2 A3 E5 A2 A3 A5|A2 A3 A5 D2 A3 A5 D2 D4|A5 D2 D4 D5 D2 D4 D5 G2|D5:4',t:'This is the start of playing all over the neck. Next steps: learn real fiddle tunes by ear, and take a break at a local jam.'}],
-  end:'That\'s the whole course. Keep going with real fiddle tunes: Salt Creek, Whiskey Before Breakfast, Soldier\'s Joy, Arkansas Traveler, Bill Cheatham, Red Haired Boy and Blackberry Blossom are the usual jam favourites.'}
+  end:'A closed shape frees you from open strings. Next come the moves that tie all of this together.'},
+ {n:'Bass runs',d:'Walk the bass between chords while you strum',steps:[
+  {k:'warm',n:'Warm up',w:WL},
+  {k:'notes',id:'wgc',n:'G to C and back',d:'G, A, B up to C. Then C, B, A back down to G.',x:3,ch:'G C C G',rest:'Boom-chuck with the band',bars:'r:1 E3:1 A0:1 A2:1|A3:1 r:3|r:1 A3:1 A2:1 A0:1|E3:1 r:3',t:'Strum on beat 1, then walk the bass one note per beat so you land on the new chord\'s root right on the change.'},
+  {k:'notes',id:'wgd',n:'G to D and back',d:'A, B, C sharp up to D. Then D, C, B, A back to G.',x:3,ch:'G D D G',rest:'Boom-chuck with the band',bars:'r:1 A0:1 A2:1 A4:1|D0:1 r:3|D0:1 A3:1 A2:1 A0:1|E3:1 r:3',t:'C sharp is fret 4 on the A string: reach with your pinky. Walking down from D, the C natural is fine: it\'s on its way to G.'},
+  {k:'notes',id:'wall',n:'Walking the whole progression',d:'Eight bars of G, C and D with a walk into every change.',x:2,ch:'G G C C G G D G',rest:'Boom-chuck with the band',bars:'r:4|r:1 E3:1 A0:1 A2:1|A3:1 r:3|r:1 A3:1 A2:1 A0:1|E3:1 r:3|r:1 A0:1 A2:1 A4:1|D0:1 A3:1 A2:1 A0:1|E3:1 r:3',t:'Bass runs are how a bluegrass rhythm guitarist steers the band through the changes. Use them in every song, but not in every bar.'}],
+  end:'Play boom-chuck behind any song in the Songs tab and walk into each chord change.'},
+ {n:'G run variations',d:'Three new ways to say "back home to G"',steps:[
+  {k:'warm',n:'Warm up',w:WL},
+  {k:'notes',id:'gshort',n:'The short G run',d:'Just D, E, G at the end of the bar.',x:4,ch:'G G',bars:'r:2 D0 D2 G0:1|G0:2 r:2',t:'Half the notes, same message. Handy when the song moves fast.'},
+  {k:'notes',id:'gdown',n:'The falling G run',d:'Down from the high D into the low G, with a pull-off.',x:4,ch:'G G',bars:'B3 B0p G2 G0 D2 D0 E3:1|E3:2 r:2',t:'Pick the B string at fret 3, then pull off to open. The rest is down-up picking, straight down the scale.'},
+  {k:'notes',id:'gblue',n:'The bluesy G run',d:'Two hammer-ons from the flat notes: B flat to B, then E flat to E.',x:4,ch:'G G',bars:'A1 A2h D0 D1 D2h G0:1.5|G0:2 r:2',t:'The flat notes slide up into the chord notes. That\'s the lonesome bluegrass sound at its strongest.'},
+  {k:'notes',id:'gend',n:'Runs with the band',d:'Four runs in a row, then the big finish.',x:2,ch:'G G G G G G',bars:'r:2 D0 D2 G0:1|B3 B0p G2 G0 D2 D0 E3:1|A1 A2h D0 D1 D2h G0:1.5|'+GRUN+'|'+GRUN+'|G0:1 r:1 E3:2',t:'End a song with a G run followed by one last low G on beat 3. The band will hit it with you.'}],
+  end:'Swap between the four G runs so your breaks don\'t all end the same way.'},
+ {n:'Connecting the chords',d:'Lead notes that pull into each chord change',steps:[
+  {k:'warm',n:'Warm up',w:WL},
+  {k:'notes',id:'cgc',n:'Into C',d:'The G bar ends on B, a half step below C.',x:3,ch:'G C',bars:'G0 B0 B3 B0 G2 G0 G2 B0|B1:2 r:2',t:'B wants to move up to C. Ending a bar on a note right next to the new chord\'s root makes the change sound smooth and on purpose.'},
+  {k:'notes',id:'ccg',n:'C back to G',d:'Walk down the scale and end on F sharp, just below G.',x:3,ch:'C G',bars:'B1 B0 G2 G0 D3 D2 D0 D4|G0:2 r:2',t:'Note the F natural on the D string at fret 3 over C, then F sharp at fret 4 as you head to G.'},
+  {k:'notes',id:'cgd',n:'Into D',d:'The G bar ends on C sharp, just below D.',x:3,ch:'G D',bars:'G0 D4 D2 D0 A2 A3 A4:1|D0:2 r:2',t:'A3 to A4 is C to C sharp: a chromatic step that points straight at D.'},
+  {k:'notes',id:'cdg',n:'D back to G',d:'Down a D chord shape, ending on F sharp.',x:3,ch:'D G',bars:'D0 D4 G2 B3 G2 G0 D4:1|G0:2 r:2',t:'F sharp is the note in D that sits right under G. Land on it at the end of the D bar.'},
+  {k:'notes',id:'conn',n:'A connected break',d:'Eight bars where every bar leads into the next chord.',x:2,ch:'G C G D G C D G',bars:'G0 B0 B3 B0 G2 G0 G2 B0|B1 B0 G2 G0 D3 D2 D0 D4|G0 D4 D2 D0 A2 A3 A4:1|D0 D4 G2 B3 G2 G0 D4:1|G0 B0 B3 B0 G2 G0 G2 B0|B1 B0 G2 G0 D3 D2 D0 D4|D0 D4 G2 B3 G2 G0 D4:1|'+GRUN,t:'This is how good breaks hang together: each bar aims at the next chord instead of just filling time.'}],
+  end:'Look at your first break again and find the notes that lead into each change.'},
+ {n:'Building speed',d:'Bursts, relaxation and steady tempo steps',steps:[
+  {k:'warm',n:'Warm up',w:WL},
+  {k:'notes',id:'sp4',n:'Four-note bursts',d:'Four fast notes, then a long one to reset.',x:4,bpm:70,bars:'G0 G2 B0 B1 B3:2|B3 B1 B0 G2 G0:2',t:'Play the burst fast and clean, then relax on the long note. Short bursts teach your hands speed without building tension.'},
+  {k:'notes',id:'sp8',n:'Eight-note bursts',d:'A full bar up the scale, then a rest.',x:4,bpm:70,bars:'D0 D2 D4 G0 G2 B0 B1 B3|e0:2 r:2|e0 B3 B1 B0 G2 G0 D4 D2|D0:2 r:2',t:'Watch for your shoulders rising or your grip tightening. Speed comes from staying loose, not from trying harder.'},
+  {k:'notes',id:'splong',n:'The long run',d:'The two-octave G scale without a break.',x:4,bpm:70,bars:'E3 A0 A2 A3 D0 D2 D4 G0|G2 B0 B1 B3 e0 e2 e3 e2|e0 B3 B1 B0 G2 G0 D4 D2|D0 A3 A2 A0 E3:2',t:'Rate it honestly. Each "Clean" adds 4 beats a minute. Small steps every night add up to real speed over a few months.'}],
+  end:'Go back to any earlier exercise and use bursts on the fastest part.'},
+ {n:'Minor keys',d:'E minor: the scale, licks and a break',steps:[
+  {k:'warm',n:'Warm up',w:WL},
+  {k:'notes',id:'em1',n:'E minor scale',d:'E F# G A B C D E, from the open low E.',x:3,bars:'E0:1 E2:1 E3:1 A0:1|A2:1 A3:1 D0:1 D2:1',t:'Same notes as the G scale, but starting and ending on E. That\'s what makes it sound sad instead of bright.'},
+  {k:'notes',id:'em2',n:'Two octaves of E minor',d:'Low E up to the high E and back.',x:2,bars:'E0 E2 E3 A0 A2 A3 D0 D2|D4 G0 G2 B0 B1 B3 e0:1|B3 B1 B0 G2 G0 D4 D2 D0|A3 A2 A0 E3 E2 E0:1.5',t:'Keep the open strings ringing clean. They do a lot of the work in this key.'},
+  {k:'notes',id:'emlk',n:'Minor licks',d:'A lick for E minor and one for D.',x:3,ch:'Em Em D Em',bars:'e0 B3 B0 G2 G0 D2 D0:1|D2:2 r:2|D0 D4 G2 B3 G2 D4 D0:1|D2:2 r:2',t:'Minor bluegrass songs often just swing between E minor and D.'},
+  {k:'notes',id:'embrk',n:'A minor break',d:'Eight bars over E minor and D.',x:2,ch:'Em Em D D Em Em D Em',bars:'E0 E3 A2 E3 E0 E3 A2 D2|D2 G0 B0 G0 D2 D0 A2 A0|D0 D4 G2 B3 G2 D4 D0 D4|G2:2 D4 D0 A2:1|E0 E3 A2 E3 E0 E3 A2 D2|D2 G0 B0 G0 D2 D0 A2 A0|D0 D4 G2 B3 G2 G0 D4:1|D2:2 E0:2',t:'Shady Grove and Wayfaring Stranger are well-known minor songs to try this sound on.'}],
+  end:'Minor keys use the same shapes you know. Just start and finish on E.'},
+ {n:'Waltz time',d:'Lead in three beats to the bar',steps:[
+  {k:'warm',n:'Warm up',w:WL},
+  {k:'notes',id:'wsc',n:'The scale in threes',d:'Six eighth notes to a bar: count "1 and 2 and 3 and".',beats:3,x:3,bars:'E3 A0 A2 A3 D0 D2|D4 G0 G2 B0 B1 B3|e0 B3 B1 B0 G2 G0|D4 D2 D0 A3 A2 A0|E3:3',t:'Beat 1 of each bar gets a little extra weight. That\'s what gives a waltz its sway.'},
+  {k:'notes',id:'wbrk',n:'A waltz break',d:'A slow, singing melody over G, C and D.',beats:3,x:2,ch:'G G C C G G D G',bars:'D0:1 G0:1 B0:1|B3:2 B0:1|B1:2 G0:1|e0:2 B1:1|B0:1 B3:1 B0:1|G2:1 G0:1 D4:1|G2:2 D4:1|G0:3',t:'Let every note ring into the next. Waltzes are about tone, not speed.'},
+  {k:'notes',id:'wxp',n:'Crosspicking a waltz',d:'Rolls in threes over G, C, G and D.',beats:3,x:3,pick:'DDUDDU',ch:'G C G D',bars:'G0 B0 e3 G0 B0 e3|G0 B1 e0 G0 B1 e0|G0 B0 e3 G0 B0 e3|G2 B3 e2 G2 B3 e2',t:'Down, down, up in groups of three. Crosspicking sounds right at home in a slow waltz.'}],
+  end:'Bluegrass bands nearly always play a waltz or two in a set. Now you can take a break on one.'},
+ {n:'A fiddle tune in D',d:'Lantern Hill, A and B parts',steps:[
+  {k:'warm',n:'Warm up',w:WL},
+  {k:'chord',n:'Learn A',c:'A'},
+  {k:'notes',id:'lha',n:'The A part',d:'Low and steady, around the D scale.',x:2,ch:'D D G A D D A D',bars:LH_A,t:'C sharp is fret 4 on the A string and fret 2 on the B string. Both show up a lot in the key of D.'},
+  {k:'notes',id:'lhb',n:'The B part',d:'Up on the B and high E strings.',x:2,ch:'D G D A D G A D',bars:LH_B,t:'Keep your hand in one place and let the pinky reach when it needs to.'},
+  {k:'notes',id:'lhall',n:'The whole tune',d:'A part twice, B part twice.',x:1,ch:'D D G A D D A D D D G A D D A D D G D A D G A D D G D A D G A D',bars:LH_A+'|'+LH_A+'|'+LH_B+'|'+LH_B,t:'Lantern Hill is a First Fret original in fiddle-tune style. With a capo on fret 2, the same shapes play it in E.'}],
+  end:'Two fiddle tunes in two keys. Real ones to learn next in D: Soldier\'s Joy and Whiskey Before Breakfast.'},
+ {n:'Jam tracks',d:'The band plays, you make up the break',steps:[
+  {k:'notes',id:'jg',n:'Jam in G',d:'Eight bars of G, C and D. Take a break using your licks, scales and runs.',jam:1,x:4,ch:'G G C C G G D G',rest:'Your break: land on the chord',bars:R('r:4',8).replace(/ /g,'|'),t:'Start simple: one lick per chord, and end with a G run. Nobody at a jam expects fireworks, just good timing.'},
+  {k:'notes',id:'jc',n:'Jam in C',d:'C and G. Try the C run to finish.',jam:1,x:4,ch:'C C G G C C G C',rest:'Your break: land on the chord',bars:R('r:4',8).replace(/ /g,'|'),t:'Use the C scale and the C lick from lesson 10. Aim for C, E or G on beat 1 of each C bar.'},
+  {k:'notes',id:'jd',n:'Jam in D',d:'D, G and A.',jam:1,x:4,ch:'D D G G D D A D',rest:'Your break: land on the chord',bars:R('r:4',8).replace(/ /g,'|'),t:'Borrow bars from Lantern Hill or the D break. Mixing pieces you know is how most players start improvising.'},
+  {k:'notes',id:'jm',n:'Jam in E minor',d:'E minor and D.',jam:1,x:4,ch:'Em Em D D Em Em D Em',rest:'Your break: land on the chord',bars:R('r:4',8).replace(/ /g,'|'),t:'The E minor scale fits the whole way through.'},
+  {k:'notes',id:'jw',n:'Jam a waltz',d:'G, C and D in three beats.',jam:1,beats:3,x:4,ch:'G G C C G G D G',rest:'Your break: land on the chord',bars:R('r:3',8).replace(/ /g,'|'),t:'Fewer notes, held longer. Let the melody breathe.'}],
+  end:'You can now take a break in four keys and two time signatures. Find a local jam and take your turn. That\'s where bluegrass really happens.'}
 );
 const sName=s=>s.n||(s.k==='drill'?(s.id==='g'?'Strum on G':'Change '+dName(s.id)):'Play '+SONG[s.id].n);
 
@@ -434,7 +491,7 @@ let QT='Quick practice';
 function nightly(){
  const all=[];LES.forEach((L,i)=>{if(i>=LEAD)L.steps.forEach((s,j)=>{if(s.k==='notes'||s.k==='drill')all.push({...s,ref:'l'+(i+1)+'.'+j})})});
  const rk=s=>s.k==='notes'?'n:'+s.id:s.id,sc={few:0,most:1,all:3},done=all.filter(s=>st.done[s.ref]),todo=all.filter(s=>!st.done[s.ref]);
- const big=['brk','sycall','cbrk','dbrk','graceb','grun2','xall','g2band'],fin=done.filter(s=>big.includes(s.id)).pop();
+ const big=['brk','sycall','cbrk','dbrk','graceb','grun2','xall','g2band','wall','gend','conn','embrk','wbrk','lhall'],fin=done.filter(s=>big.includes(s.id)).pop();
  const rev=done.filter(s=>s!==fin).sort((a,b)=>(sc[st.rate[rk(a)]]??2)-(sc[st.rate[rk(b)]]??2)).slice(0,todo.length?2:3);
  const tag=(s,t)=>({...s,d:t+(s.d||'')});
  const out=[{k:'warm',n:'Warm up',w:WL},...rev.map(s=>tag(s,'Review: play it two or three times. ')),...todo.slice(0,done.length?1:2).map(s=>tag(s,'New tonight: stay with this one for about five minutes. '))];
@@ -457,7 +514,7 @@ function learn(){
  <button class="go wide" id="cont">${isNew?'Start lesson 1':j?'Continue':'Start lesson '+(i+1)}</button>
  <div class="week" role="img" aria-label="Practiced ${cnt} of the last 7 days">${wk.map((d,k)=>`<div class="${k===6?'td':''}"><i class="${st.days[day(d)]?'on':''}">${st.days[day(d)]?'✓':''}</i>${k===6?'Today':d.toLocaleDateString('en-US',{weekday:'short'})}</div>`).join('')}</div></div></div>
  <div class="in"><div class="box"><button class="item" id="nt"><b>Tonight's practice<small>15 to 20 minutes of bluegrass lead: warm up, two reviews, one new exercise, then a tune you know</small></b><span>Start</span></button><button class="item" id="qk"><b>Quick practice<small>About 5 minutes: warm up, your two hardest changes, one tune</small></b><span>Start</span></button><button class="item" id="tu"><b>Tune up first<small>An out-of-tune guitar makes good playing sound wrong</small></b><span>Open</span></button></div>
- <h2>Lessons</h2>${LES.map((L,x)=>{const d=lesDone(x),n=L.steps.length;return`${x===LEAD?'<h2>Bluegrass lead guitar</h2><p class="mut">Flatpicking from the first down-stroke to fiddle tunes and crosspicking, written as tab.</p>':''}<details class="les"${x===i&&!isNew?' open':''}><summary><span class="num${d===n?' ok':''}">${d===n?'✓':x+1}</span><div><h3>${L.n}</h3><span>${L.d}</span><div class="meter"><i style="width:${d/n*100}%"></i></div></div></summary><div class="list">${L.steps.map((s,y)=>{const ok=st.done['l'+(x+1)+'.'+y];return`<button class="item" data-l="${x}" data-s="${y}"><b>${sName(s)}</b><span class="${ok?'ok':''}">${ok?'✓ Done':s.k==='warm'?'2 min':s.k==='drill'?'1 min':''}</span></button>`}).join('')}</div></details>`}).join('')}</div>`;
+ <h2>Lessons</h2>${LES.map((L,x)=>{const d=lesDone(x),n=L.steps.length;return`${x===LEAD?'<h2>Bluegrass lead guitar</h2><p class="mut">Flatpicking from the first down-stroke to fiddle tunes, crosspicking and jamming, written as tab.</p>':''}<details class="les"${x===i&&!isNew?' open':''}><summary><span class="num${d===n?' ok':''}">${d===n?'✓':x+1}</span><div><h3>${L.n}</h3><span>${L.d}</span><div class="meter"><i style="width:${d/n*100}%"></i></div></div></summary><div class="list">${L.steps.map((s,y)=>{const ok=st.done['l'+(x+1)+'.'+y];return`<button class="item" data-l="${x}" data-s="${y}"><b>${sName(s)}</b><span class="${ok?'ok':''}">${ok?'✓ Done':s.k==='warm'?'2 min':s.k==='drill'?'1 min':''}</span></button>`}).join('')}</div></details>`}).join('')}</div>`;
  $('cont').onclick=()=>openL(i,j);$('qk').onclick=()=>{QUICK=quick();QT='Quick practice';go('q-1')};$('nt').onclick=()=>{QUICK=nightly();QT='Tonight\'s practice';go('q-1')};$('tu').onclick=()=>go('t-tune');
  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>openL(+b.dataset.l,+b.dataset.s));
 }
@@ -478,7 +535,7 @@ function lchord(s){
 }
 let curC='G';
 function chords(){
- app.innerHTML=`<div class="in"><h1>Chords</h1><div class="row" style="margin-top:14px">${Object.keys(CH).map(c=>`<button data-c="${c}" aria-pressed="${c===curC}" style="min-width:58px;padding-inline:12px">${c}</button>`).join('')}</div><h2>${CH[curC].n}</h2>${chordHTML()}<h2>Practice changing to it</h2><div class="box">${Object.keys(DR).filter(d=>d!=='g'&&DR[d].c.includes(curC)).map(ditem).join('')}</div></div>`;
+ app.innerHTML=`<div class="in"><h1>Chords</h1><div class="row" style="margin-top:14px">${Object.keys(CH).map(c=>`<button data-c="${c}" aria-pressed="${c===curC}" style="min-width:58px;padding-inline:12px">${c}</button>`).join('')}</div><h2>${CH[curC].n}</h2>${chordHTML()}${Object.keys(DR).some(d=>d!=='g'&&DR[d].c.includes(curC))?`<h2>Practice changing to it</h2><div class="box">${Object.keys(DR).filter(d=>d!=='g'&&DR[d].c.includes(curC)).map(ditem).join('')}</div>`:''}</div>`;
  chordInit(curC);app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{curC=b.dataset.c;const y=app.scrollTop;render(true);app.scrollTop=y});items();
 }
 const RT={all:'Clean',most:'Getting there',few:'Needs work'};
@@ -594,7 +651,7 @@ function lead(s){
  const nb=ev.length*times,bpm=()=>+st.bpm[key]||s.bpm||60,len=()=>nb*n*60/bpm();
  const pk=o=>s.pick?s.pick[o.p%s.pick.length]:o.p%2?'U':'D',fg=o=>base?o.f-base+1:Math.min(4,o.f);
  const nm=o=>o.q<0?'–':GN[(GM[o.q]+o.f)%12];
- const lbl=o=>o.q<0?'Rest. Listen to the band':(o.f?`${SN[o.q]}, fret ${o.f}, ${FN[fg(o)].toLowerCase()} finger`:`${SN[o.q]}, open`)+(o.m?`, ${MK[o.m]}`:o.p%2||s.pick?`, ${pk(o)==='D'?'down':'up'}-pick`:'');
+ const lbl=o=>o.q<0?(s.rest||'Rest. Listen to the band'):(o.f?`${SN[o.q]}, fret ${o.f}, ${FN[fg(o)].toLowerCase()} finger`:`${SN[o.q]}, open`)+(o.m?`, ${MK[o.m]}`:o.p%2||s.pick?`, ${pk(o)==='D'?'down':'up'}-pick`:'');
  const back=()=>!!ch&&st.back!==false;
  app.innerHTML=`<div class="in"><h1>${s.n}</h1><p>${s.d}</p><div class="stage"><div class="s1"><div><div class="lab" id="ls"></div><div class="now" id="ln"></div><div class="lab" id="lx"></div></div><div class="mini" id="lm"></div></div><div id="tbw"></div></div>
  <div class="rate" id="rt" hidden><p><b id="rr"></b><br>How did it go?</p><div class="row"><button data-r="few">Kept stopping</button><button data-r="most">A few stumbles</button><button data-r="all">Clean</button></div></div>
@@ -609,7 +666,7 @@ function lead(s){
   for(let r=5;r>=0;r--){h+=`<i class="tl">${'EADGBe'[r]}</i>`;for(let p=0;p<E;p++){const o=bar.find(x=>x.p===p&&x.q===r);h+=`<span>${o?`<b class="${hi&&o===cur?'on':''}">${o.m||''}${o.f}</b>`:''}</span>`}}
   return h+'<i></i>'+Array.from({length:E},(_,p)=>{const o=bar.find(x=>x.p===p&&x.q>=0);return`<i class="pk">${o?pk(o)==='D'?'↓':'↑':''}</i>`}).join('')+'</div>'};
  const at=(b,pos,hi)=>{const B=ev[b%ev.length];let c=B[0];for(const o of B)if(o.p<=pos)c=o;
-  if(c!==last){last=c;$('ln').textContent=nm(c);$('lx').textContent=lbl(c);$('lm').innerHTML=gSvg(c.q,c.f,base)}
+  if(c!==last){last=c;const cn=ch&&ch[b%ch.length],uc=cn&&c.q<0;$('ln').textContent=uc?cn:nm(c);$('lx').textContent=lbl(c);$('lm').innerHTML=uc?svg(cn):gSvg(c.q,c.f,base)}
   $('tbw').innerHTML=tab(b,c,hi)};
  const lock=v=>app.querySelectorAll('#ts,#tf').forEach(b=>b.disabled=v);
  const idle=()=>{last=null;at(0,0,false);$('ls').textContent=ev.length>1?`${ev.length} bars, ${times>1?'played '+times+' times':'once through'}`:'Ready when you are';$('pg').textContent=`Start, ${fmt(len())}`;$('tb').textContent=bpm();lock(false)};
